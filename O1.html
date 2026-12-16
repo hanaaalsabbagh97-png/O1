@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اعترافات طالبة متفوقة</title>
+<meta name="claude:search" content="عجلة أسئلة لفقرة صباحية مدرسية بعنوان اعترافات طالبة متفوقة. العجلة مقسّمة إلى أربعة أقسام رئيسية، وبعد كل دورة يظهر سؤال فرعي من القسم الذي توقفت عليه دون تكرار أي سؤال، ولا تقف على قسم انتهت أسئلته. تشبه عجلة الأسئلة العشوائية للمقابلات.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{
+  --bg:#F6F2FB;--surface:#FFFFFF;--ink:#3A3F5C;--muted:#7D83A0;--line:#E4DFF3;
+  --accent:#9DD5C6;--accent-ink:#24453F;--soft:#EAF6F2;--gold:#F6D58E;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#171B2E;--surface:#212640;--ink:#ECEEF8;--muted:#A1A8C6;--line:#343A5C;--accent:#3CC3A8;--accent-ink:#0F1A18;--soft:#1D3A38}
+}
+:root[data-theme="dark"]{--bg:#171B2E;--surface:#212640;--ink:#ECEEF8;--muted:#A1A8C6;--line:#343A5C;--accent:#3CC3A8;--accent-ink:#0F1A18;--soft:#1D3A38}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.7;font-size:16px}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;margin:4px 0 2px;font-weight:800;text-align:center}
+.sub{text-align:center;color:var(--muted);margin:0 0 14px}
+.stage{position:relative;width:min(100%,420px,70vh);aspect-ratio:1;margin:0 auto 14px}
+#wheel{width:100%;height:100%;border-radius:50%;display:block;border:6px solid var(--surface);box-shadow:0 0 0 2px var(--line),0 10px 30px rgba(31,42,68,.18)}
+.pin{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:30px solid var(--gold);filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));z-index:2}
+.hub{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--surface);border:4px solid var(--gold);z-index:2}
+.spin{display:block;margin:0 auto 14px;font:inherit;font-weight:800;font-size:20px;padding:12px 44px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.spin:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.result{min-height:120px;background:var(--soft);border:2px dashed var(--accent);border-radius:18px;padding:16px;text-align:center;display:grid;place-items:center;margin-bottom:10px}
+.result small{color:var(--muted);display:block;margin-bottom:4px}
+.result b{font-size:24px;font-weight:800;line-height:1.6;display:block}
+.left{text-align:center;color:var(--muted);font-size:14px;margin:0 0 12px}
+.reset{display:block;margin:0 auto;font:inherit;font-size:15px;padding:8px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+@media (min-width:760px),(orientation:landscape) and (max-height:560px){
+  main{max-width:1000px}
+  .layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+  .result{min-height:200px}.result b{font-size:30px}
+  h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>اعترافات طالبة متفوقة 🌷</h1>
+  <p class="sub">أديري العجلة ليظهر سؤالك</p>
+
+  <div class="layout"><div class="left-col">
+  <div class="stage">
+    <div class="pin"></div>
+    <canvas id="wheel" width="720" height="720" role="img" aria-label="عجلة الأقسام الأربعة"></canvas>
+    <div class="hub"></div>
+  </div>
+
+  <button class="spin" id="spin">أدِيري العجلة</button>
+  </div><div class="right-col">
+
+  <div class="result" aria-live="polite"><div id="res"><small>السؤال سيظهر هنا</small></div></div>
+  <p class="left" id="left"></p>
+  <button class="reset" id="reset">إعادة الأسئلة من البداية</button>
+  </div></div>
+</main>
+
+<script>
+(function(){
+  var CATS=[
+    {t:"اعترافات طالبة متفوقة",c:"#C3B6EE",q:[
+      "هل أنتِ من جماعة الدراسة أولًا بأول أم جماعة «لسه في وقت»؟",
+      "ما أكثر شيء يشتت انتباهك أثناء الدراسة؟",
+      "هل مررتِ بموقف شعرتِ فيه أنك نسيتِ كل شيء أثناء الامتحان؟",
+      "ما أطرف موقف حصل معك خلال العام الدراسي؟"]},
+    {t:"اكشفي لنا السر!",c:"#A8DCCB",q:[
+      "ما الطريقة التي تعتمدينها لحفظ المعلومات الصعبة؟",
+      "ما أكثر عادة ساعدتك على التفوق؟",
+      "ما الخطأ الدراسي الذي وقعتِ فيه وتعلمتِ منه؟",
+      "كيف تتعاملين مع الملل أو فقدان الحماس للدراسة؟"]},
+    {t:"تحديات ومواقف دراسية",c:"#F5BFCB",q:[
+      "ما المادة التي احتاجت منكِ جهدًا أكبر مما توقعتِ؟",
+      "هل تفضلين الدراسة في هدوء تام أم مع بعض الضوضاء؟",
+      "إذا كان لديكِ امتحان غدًا وثلاثة دروس لم تنتهي منها، كيف ستتصرفين؟",
+      "كيف تتعاملين مع القلق والتوتر قبل الامتحانات؟"]},
+    {t:"نصائح من متفوقة",c:"#F8DDA8",q:[
+      "ماذا تنصحين طالبة تؤجل الدراسة دائمًا؟",
+      "كيف تنصحين طالبة تدرس كثيرًا لكن نتائجها لا تعكس جهدها؟",
+      "ما النصيحة التي تتمنين لو عرفتها منذ بداية العام؟",
+      "أكملي العبارة: التفوق بالنسبة لي ليس..."]}
+  ];
+  var KEY="confessions-wheel-v1",TOTAL=0;CATS.forEach(function(c){TOTAL+=c.q.length});
+  var cv=document.getElementById("wheel"),ctx=cv.getContext("2d");
+  var used=CATS.map(function(){return []}),rot=0,spinning=false;
+  var nf=new Intl.NumberFormat("ar-EG");
+  function el(id){return document.getElementById(id)}
+  function n(x){return nf.format(x)}
+
+  function load(){
+    try{var s=JSON.parse(localStorage.getItem(KEY));
+      if(Array.isArray(s)&&s.length===CATS.length)used=s.map(function(a,i){return Array.isArray(a)?a.filter(function(x){return Number.isInteger(x)&&x>=0&&x<CATS[i].q.length}):[]});
+    }catch(e){}
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(used))}catch(e){}}
+  function remaining(i){return CATS[i].q.length-used[i].length}
+  function totalLeft(){var s=0;for(var i=0;i<CATS.length;i++)s+=remaining(i);return s}
+
+  function lines(text,max){
+    var w=text.split(" "),out=[],cur="";
+    w.forEach(function(x){var t=cur?cur+" "+x:x;if(ctx.measureText(t).width>max&&cur){out.push(cur);cur=x}else cur=t});
+    if(cur)out.push(cur);return out;
+  }
+  function draw(){
+    var W=cv.width,R=W/2,a=Math.PI*2/CATS.length;
+    ctx.clearRect(0,0,W,W);
+    CATS.forEach(function(c,i){
+      var s=-Math.PI/2+i*a,gone=remaining(i)===0;
+      ctx.beginPath();ctx.moveTo(R,R);ctx.arc(R,R,R,s,s+a);ctx.closePath();
+      ctx.fillStyle=gone?"#E3E4EC":c.c;ctx.fill();
+      ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=4;ctx.stroke();
+      ctx.save();ctx.translate(R,R);ctx.rotate(s+a/2);
+      ctx.fillStyle=gone?"rgba(47,53,86,.4)":"#2F3556";ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.font="800 40px Tajawal,system-ui,sans-serif";
+      var ls=lines(c.t,R*0.5),lh=48,y0=-(ls.length-1)*lh/2;
+      ctx.translate(R*0.58,0);ctx.rotate(Math.PI/2);
+      ls.forEach(function(l,k){ctx.fillText(l,0,y0+k*lh)});
+      ctx.restore();
+    });
+  }
+
+  function status(){
+    var left=totalLeft();
+    el("left").textContent=left?"الأسئلة المتبقية: "+n(left)+" من "+n(TOTAL):"";
+    el("spin").disabled=spinning||left===0;
+  }
+
+  function spin(){
+    if(spinning)return;
+    var avail=[];CATS.forEach(function(c,i){if(remaining(i)>0)avail.push(i)});
+    if(!avail.length)return;
+    spinning=true;status();
+    var k=avail[Math.floor(Math.random()*avail.length)];
+    var pool=[];CATS[k].q.forEach(function(_,j){if(used[k].indexOf(j)<0)pool.push(j)});
+    var qi=pool[Math.floor(Math.random()*pool.length)];
+    var a=360/CATS.length,off=a*(0.15+Math.random()*0.7);
+    var t=((360-(k*a+off))%360+360)%360;
+    var delta=((t-(rot%360))%360+360)%360+360*6;
+    var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,dur=calm?600:5000;
+    rot+=delta;
+    cv.style.transition="transform "+dur+"ms cubic-bezier(.12,.6,.1,1)";
+    cv.style.transform="rotate("+rot+"deg)";
+    var done=false;
+    function finish(){
+      if(done)return;done=true;
+      used[k].push(qi);save();
+      var r=el("res");r.innerHTML="";
+      var s=document.createElement("small");s.textContent=CATS[k].t;
+      var b=document.createElement("b");b.textContent=CATS[k].q[qi];
+      r.appendChild(s);r.appendChild(b);
+      spinning=false;draw();status();
+      if(totalLeft()===0){
+        var m=document.createElement("small");m.style.marginTop="8px";m.textContent="انتهت جميع الأسئلة، شكرًا لكنّ 🌷";r.appendChild(m);
+      }
+    }
+    cv.addEventListener("transitionend",finish,{once:true});
+    setTimeout(finish,dur+400);
+  }
+
+  el("spin").onclick=spin;
+  el("reset").onclick=function(){
+    if(spinning)return;
+    used=CATS.map(function(){return []});save();
+    el("res").innerHTML="<small>السؤال سيظهر هنا</small>";draw();status();
+  };
+  load();draw();status();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>
